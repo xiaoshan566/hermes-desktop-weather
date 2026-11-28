@@ -1,42 +1,19 @@
-<img width="100%" alt="HERMES DESKTOP" src="assets/header.webp" />
+# Hermes Desktop Weather
 
-<br/>
-<p align="center">
-  <a href="https://discord.gg/HtZNeyJjJ"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
-  <a href="https://github.com/fathah/hermes-desktop/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
-  <a href="https://hermesone.org"><img src="https://img.shields.io/badge/Download-Releases-FF6600?style=for-the-badge" alt="Releases"></a>
-<a href="https://github.com/fathah/hermes-desktop/stargazers">
-  <img src="https://img.shields.io/github/stars/fathah/hermes-desktop?style=for-the-badge&color=FFD700&label=Stars" alt="Stars">
-</a>
-  <a href="https://github.com/fathah/hermes-desktop/releases/">
-  <img src="https://img.shields.io/github/downloads/fathah/hermes-desktop/total?style=for-the-badge&color=00B496&label=Total%20Downloads" alt="Downloads">
-</a>
-  
-  
-</p>
+An independently maintained community edition of [fathah/hermes-desktop v0.7.9](https://github.com/fathah/hermes-desktop/tree/v0.7.9), distributed under the [MIT License](LICENSE). Original copyright © 2026 github.com/fathah.
 
-<p align="center">
-  <a href="README.md">English</a> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="README.ja-JP.md">日本語</a> ·
-  <a href="README.es-LATAM.md">Español (LATAM)</a>
-</p>
+English · [简体中文](README.zh-CN.md)
 
-<p align="center">
-  
-  
-  
- <a href="https://www.star-history.com/fathah/hermes-desktop">
-  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=fathah/hermes-desktop&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=fathah/hermes-desktop" />
-   <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=fathah/hermes-desktop" />
-  </picture>
- </a>
-</p>
+## 3D Office Dynamic Weather & Four Seasons System
 
+<!-- Replace with assets/weather-demo.gif -->
 
-> **This project is in active development.** Features may change, and some things might break. If you run into a problem or have an idea, [open an issue](https://github.com/fathah/hermes-desktop/issues). Contributions are welcome!
+Open **Office**, stay in the city view, and click the weather pill in the upper-left corner. The scene updates as you change presets or move the sliders.
+
+- **Six weather presets** — sunny, cloudy, overcast, rain, thunderstorm with lightning, and snow.
+- **Four seasons** — spring, summer, autumn, and winter change the tree and ground colors. Spring petals, autumn leaves, and winter flurries can be toggled. **Auto** follows the local calendar using Northern Hemisphere seasons.
+- **Three times of day** — switch between day, dusk, and night.
+- **Scene controls** — adjust fog density, ambient brightness, wind strength, and precipitation or particle intensity. Your choices are saved locally and restored when you reopen the app.
 
 Hermes One is a community maintained native desktop app for installing, configuring, and chatting with [Hermes Agent](https://github.com/NousResearch/hermes-agent) — a self-improving AI assistant with tool use, multi-platform messaging, and a closed learning loop.
 
@@ -44,7 +21,7 @@ Instead of managing the CLI by hand, the app walks through install, provider set
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/D1D41ZEKFO)
 
-## Sponsors
+## Upstream Sponsors
 
 > [Want to appear here?](mailto:fathah@hermesone.org)
 
@@ -64,41 +41,37 @@ Instead of managing the CLI by hand, the app walks through install, provider set
 
 ## Install
 
-<a href="https://hermesone.org"><img width="380" alt="Download Now" src="previews/download.webp" /></a>
+See [community edition releases](https://github.com/xiaoshan566/hermes-desktop-weather/releases) for published installers. For the original desktop app, visit [upstream releases](https://github.com/fathah/hermes-desktop/releases).
 
-Download the desktop app for your operating system from [hermesone.org](https://hermesone.org) or [GitHub Releases](https://github.com/fathah/hermes-desktop/releases). `npm install hermes-desktop` is not a supported desktop app installation method.
+## Local Development and Builds
 
-To run the app in development, clone this repository and follow the [Contributing Guide](CONTRIBUTING.md#getting-started). Its `npm install` step installs dependencies inside the source checkout.
+Use Node.js 22, npm, and Git. The first-time Hermes Agent setup in the desktop app requires internet access.
 
-<details>
-<summary>Windows</summary>
-<br/>
-
-> **Windows users:** The installer is not code-signed. Windows SmartScreen will warn on first launch — click "More info" → "Run anyway".
-
-> **WSL users:** If the installer stalls at `Switching to root user to install dependencies...`, Playwright is waiting for a sudo password that has no TTY to read from. Grant passwordless sudo for the install, then revert when finished:
->
-> ```bash
-> echo "$USER ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/hermes-install
-> # …re-run the installer; once it finishes:
-> sudo rm /etc/sudoers.d/hermes-install
-> ```
->
-> Tracked in [#109](https://github.com/fathah/hermes-desktop/issues/109).
-
-</details>
-
-<details>
-<summary>Fedora (RPM)</summary>
-<br/>
-
-```bash
-sudo dnf install ./hermes-desktop-<version>.rpm
+```sh
+git clone https://github.com/xiaoshan566/hermes-desktop-weather.git
+cd hermes-desktop-weather
+npm ci
+npm run dev
 ```
 
-> **Fedora users:** The `.rpm` is not GPG-signed. If your system enforces signature checking, append `--nogpgcheck` to the install command. Auto-update is not supported for `.rpm` builds (limitation of `electron-updater`); reinstall the new `.rpm` to update.
+Run the repo checks and build the Electron bundles into `out/`.
 
-</details>
+```sh
+npm run typecheck
+npm run lint
+npm test
+npx electron-vite build
+```
+
+To package local installers into `dist/`, build the Electron bundles first and run the matching command on macOS or Windows.
+
+```sh
+# macOS DMG without Developer ID signing or notarization
+CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --publish never -c.mac.notarize=false
+
+# Windows NSIS installer
+npx electron-builder --win nsis --publish never
+```
 
 ## Preview
 
@@ -335,7 +308,7 @@ Source of truth: [`src/main/secrets/`](src/main/secrets/).
 
 ## Contributing
 
-Contributions are welcome! Check out the [Contributing Guide](CONTRIBUTING.md) to get started. If you're not sure where to begin, take a look at the [open issues](https://github.com/fathah/hermes-desktop/issues). Found a bug or have a feature request? [File an issue](https://github.com/fathah/hermes-desktop/issues/new).
+Report bugs or request features for the community edition in [this repository's issues](https://github.com/xiaoshan566/hermes-desktop-weather/issues). The [upstream contributing guide](https://github.com/fathah/hermes-desktop/blob/v0.7.9/CONTRIBUTING.md) covers the original project.
 
 ## Related Project
 

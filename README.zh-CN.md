@@ -1,26 +1,19 @@
-<img width="100%" alt="HERMES DESKTOP" src="previews/header.webp" />
+# Hermes Desktop Weather
 
-<br/>
-<p align="center">
-  <a href="https://hermes-agent.nousresearch.com/docs/"><img src="https://img.shields.io/badge/Docs-hermes--agent.nousresearch.com-FFD700?style=for-the-badge" alt="文档"></a>
-  <a href="https://t.me/hermes_agent_desktop"><img src="https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
-  <a href="https://github.com/fathah/hermes-desktop/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
-  <a href="https://hermesone.org/"><img src="https://img.shields.io/badge/Download-Releases-FF6600?style=for-the-badge" alt="下载"></a>
-<a href="https://github.com/fathah/hermes-desktop/stargazers">
-  <img src="https://img.shields.io/github/stars/fathah/hermes-desktop?style=for-the-badge&color=FFD700&label=Stars" alt="Stars">
-</a>
-  <a href="https://github.com/fathah/hermes-desktop/releases/">
-  <img src="https://img.shields.io/github/downloads/fathah/hermes-desktop/total?style=for-the-badge&color=00B496&label=Total%20Downloads" alt="下载量">
-</a>
-</p>
+本项目是基于 [fathah/hermes-desktop v0.7.9](https://github.com/fathah/hermes-desktop/tree/v0.7.9) 的独立维护社区增强版，按 [MIT 协议](LICENSE) 分发。原作者版权 © 2026 github.com/fathah。
 
-> **本项目处于活跃开发阶段。** 功能可能会发生变化，某些功能也可能会失效。如果您遇到问题或有好的想法，请 [提交 Issue](https://github.com/fathah/hermes-desktop/issues)。欢迎贡献代码！
+[English](README.md) · 简体中文
 
-## 语言
+## 3D 工作区动态天气与四季系统
 
-- English: `README.md`
-- 简体中文: `README.zh-CN.md`
-- 日本語: `README.ja-JP.md`
+<!-- Replace with assets/weather-demo.gif -->
+
+进入**工作区**的城市视图，点击左上角的天气按钮。切换预设或拖动滑块时，场景会即时更新。
+
+- **六种天气**：晴天、多云、阴天、雨天、带闪电的雷雨和下雪。
+- **四季变化**：春、夏、秋、冬会改变树木和地面的颜色。可开关春日花瓣、秋日落叶和冬日飞雪。选择**自动**时，按本地日期和北半球气象季节切换。
+- **三个时段**：白天、黄昏和夜晚。
+- **场景调节**：可调雾气浓度、环境亮度、风力和雨雪／粒子强度。设置保存在本机，重新启动应用后会自动恢复。
 
 Hermes Desktop 是一款原生的桌面应用程序，用于安装、配置并与 [Hermes Agent](https://github.com/NousResearch/hermes-agent) 进行聊天——这是一款具备工具调用、多平台消息传递和闭环学习能力的自我进化的 AI 助手。
 
@@ -28,29 +21,7 @@ Hermes Desktop 是一款原生的桌面应用程序，用于安装、配置并�
 
 ## 安装
 
-<a href="https://hermesone.org/"><img width="380" alt="Download Now" src="previews/download.webp" /></a>
-
-### Windows
-
-> **Windows 用户注意：** 安装程序未进行代码签名。首次启动时 Windows SmartScreen 会弹出警告——请点击“更多信息” → “仍要运行”。
-
-> **WSL 用户注意：** 如果安装程序停滞在 `Switching to root user to install dependencies...`，这说明 Playwright 正在等待输入 sudo 密码，但在没有 TTY 的情况下无法读取。请在安装期间授予无密码的 sudo 权限，完成后再恢复：
->
-> ```bash
-> echo "$USER ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/hermes-install
-> # …重新运行安装程序；完成后执行：
-> sudo rm /etc/sudoers.d/hermes-install
-> ```
->
-> 详情请见 [#109](https://github.com/fathah/hermes-desktop/issues/109)。
-
-### Fedora (RPM)
-
-```bash
-sudo dnf install ./hermes-desktop-<version>.rpm
-```
-
-> **Fedora 用户注意：** `.rpm` 包没有 GPG 签名。如果您的系统强制检查签名，请在安装命令后添加 `--nogpgcheck`。`.rpm` 构建不支持自动更新（这是 `electron-updater` 的限制）；若要更新，请重新安装新的 `.rpm` 包。
+已发布的安装包见[社区增强版 Releases](https://github.com/xiaoshan566/hermes-desktop-weather/releases)。原版客户端可从[上游 Releases](https://github.com/fathah/hermes-desktop/releases)获取。
 
 ## 预览
 
@@ -162,53 +133,34 @@ Telegram, Discord, Slack, WhatsApp, Signal, Matrix/Element, Mattermost, 电子�
 
 Exa Search, Parallel API, Tavily, Firecrawl, FAL.ai (图像生成), Honcho, Browserbase, Weights & Biases 和 Tinker。
 
-## 开发
+## 本地开发与构建
 
-### 前置要求
+需要 Node.js 22、npm 和 Git。在客户端中首次安装 Hermes Agent 时需要联网。
 
-- Node.js 和 npm
-- 能够运行 Hermes 安装程序的类 Unix Shell 环境
-- 首次运行安装 Hermes 时需要网络连接
-
-### 安装依赖
-
-```bash
-npm install
-```
-
-### 在开发模式下启动应用
-
-```bash
+```sh
+git clone https://github.com/xiaoshan566/hermes-desktop-weather.git
+cd hermes-desktop-weather
+npm ci
 npm run dev
 ```
 
-### 运行检查
+运行检查与测试，并将 Electron 构建产物写入 `out/`。
 
-```bash
-npm run lint
+```sh
 npm run typecheck
+npm run lint
+npm test
+npx electron-vite build
 ```
 
-### 运行测试
+完成 Electron 构建后，在对应的 macOS 或 Windows 系统上运行打包命令。安装包输出到 `dist/`。
 
-```bash
-npm run test
-npm run test:watch
-```
+```sh
+# macOS DMG，无 Developer ID 签名与公证
+CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --publish never -c.mac.notarize=false
 
-### 构建桌面应用
-
-```bash
-npm run build
-```
-
-各平台打包命令：
-
-```bash
-npm run build:mac
-npm run build:win
-npm run build:linux
-npm run build:rpm    # 仅适用于 Fedora/RHEL 的 .rpm 格式
+# Windows NSIS 安装包
+npx electron-builder --win nsis --publish never
 ```
 
 ## 首次运行设置
@@ -241,7 +193,7 @@ Hermes 的相关文件统一管理于以下目录：
 
 ## 技术栈
 
-- **Electron 39** — 跨平台桌面外壳
+- **Electron 44** — 跨平台桌面外壳
 - **React 19** — UI 框架
 - **TypeScript 5.9** — 跨主进程和渲染进程的类型安全
 - **Tailwind CSS 4** — 实用优先的样式库
@@ -259,7 +211,7 @@ Hermes 的相关文件统一管理于以下目录：
 
 ## 参与贡献
 
-欢迎大家参与贡献！查看 [参与贡献指南 (Contributing Guide)](CONTRIBUTING.md) 以开始。如果您不知从何入手，可以看一看 [开启的 Issues](https://github.com/fathah/hermes-desktop/issues)。发现了 Bug 或是对功能有新的需求？ [提交一个 Issue](https://github.com/fathah/hermes-desktop/issues/new)。
+如需报告增强版的问题或提出功能建议，请到[本仓库的 Issues](https://github.com/xiaoshan566/hermes-desktop-weather/issues)。原版项目的开发流程见[上游贡献指南](https://github.com/fathah/hermes-desktop/blob/v0.7.9/CONTRIBUTING.zh-CN.md)。
 
 ## 相关项目
 

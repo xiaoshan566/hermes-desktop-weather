@@ -30,6 +30,8 @@ pnpm-debug.log*
 
 # Electron packaging artifacts
 release/
+*.asar
+*.asar.unpacked/
 .claude/worktrees
 
 # Tauri
