@@ -7,18 +7,25 @@ import { runInNewContext } from "vm";
 import ts from "typescript";
 import { expect, it, vi } from "vitest";
 
-function updaterFixture(): {
+function updaterFixture(hasUpdateConfig = true): {
   emit: (progress: unknown) => void;
   send: ReturnType<typeof vi.fn>;
+  handle: ReturnType<typeof vi.fn>;
+  loadUpdater: ReturnType<typeof vi.fn>;
   cleanup: () => void;
 } {
   const dir = mkdtempSync(path.join(tmpdir(), "hermes-updater-progress-"));
+  if (hasUpdateConfig) {
+    fs.writeFileSync(path.join(dir, "app-update.yml"), "provider: github\n");
+  }
   const events = new Map<string, (value: unknown) => void>();
   const send = vi.fn();
+  const handle = vi.fn();
   const updater = {
     on: (name: string, listener: (value: unknown) => void) =>
       events.set(name, listener),
   };
+  const loadUpdater = vi.fn(() => ({ autoUpdater: updater }));
   const load = (file: string): Record<string, unknown> => {
     const output = ts.transpileModule(readFileSync(file, "utf8"), {
       compilerOptions: {
@@ -29,15 +36,15 @@ function updaterFixture(): {
     const exports: Record<string, unknown> = {};
     runInNewContext(output, {
       exports,
-      process: { env: {} },
+      process: { env: {}, resourcesPath: dir },
       setTimeout: vi.fn(),
       require: (name: string) => {
         if (name === "electron")
           return {
             app: { isPackaged: true, getPath: () => dir },
-            ipcMain: { handle: vi.fn() },
+            ipcMain: { handle },
           };
-        if (name === "electron-updater") return { autoUpdater: updater };
+        if (name === "electron-updater") return loadUpdater();
         if (name === "fs") return fs;
         if (name === "path") return path;
         if (name === "../updater-log") return { updaterLogger: {} };
@@ -57,6 +64,8 @@ function updaterFixture(): {
   return {
     emit: (progress) => events.get("download-progress")?.(progress),
     send,
+    handle,
+    loadUpdater,
     cleanup: () => rmSync(dir, { recursive: true, force: true }),
   };
 }
@@ -111,6 +120,20 @@ it("does not turn an out-of-range percent into completed download evidence", () 
       transferred: 25,
       total: 100,
     });
+  } finally {
+    f.cleanup();
+  }
+});
+
+// @lat: [[desktop-updates#Community weather releases#Missing updater feed]]
+it("skips updater initialization when the packaged app has no updater feed", () => {
+  const f = updaterFixture(false);
+  try {
+    expect(f.loadUpdater).not.toHaveBeenCalled();
+    expect(f.handle).toHaveBeenCalledWith(
+      "check-for-updates",
+      expect.any(Function),
+    );
   } finally {
     f.cleanup();
   }

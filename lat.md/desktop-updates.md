@@ -229,3 +229,7 @@ Working user namespaces preserve sandbox mode 0755, while unavailable namespaces
 Tags such as `v0.7.9-weather.1` build installers for Apple Silicon, Intel Macs, and Windows x64. The workflow publishes the installers together as a GitHub prerelease after all builds pass.
 
 Community installers use a separate app identity and omit the desktop updater feed. [[src/main/app/updater.ts#setupUpdater]] uses the same update IPC responses as a development build when the feed is absent. Upstream stable and beta release jobs run in `fathah/hermes-desktop`.
+
+### Missing updater feed
+
+A packaged app without the updater manifest keeps the update IPC handlers available and skips loading the updater module.
