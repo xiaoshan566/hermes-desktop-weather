@@ -6,7 +6,11 @@ English · [简体中文](README.zh-CN.md)
 
 ## 3D Office Dynamic Weather & Four Seasons System
 
-<!-- Replace with assets/weather-demo.gif -->
+https://github.com/user-attachments/assets/47ce76b9-ddb9-41c3-a728-9c8318e60bf2
+
+| Sunny autumn | Thunderstorm at night | Winter snowfall |
+| :---: | :---: | :---: |
+| [![Autumn daylight in the 3D Office with the weather controls open](assets/weather-demo/sunny-autumn.png)](assets/weather-demo/sunny-autumn.png) | [![The 3D Office at night during a thunderstorm](assets/weather-demo/thunderstorm-night.png)](assets/weather-demo/thunderstorm-night.png) | [![Snow falling over the 3D Office on a winter night](assets/weather-demo/winter-snow.png)](assets/weather-demo/winter-snow.png) |
 
 Open **Office**, stay in the city view, and click the weather pill in the upper-left corner. The scene updates as you change presets or move the sliders.
 

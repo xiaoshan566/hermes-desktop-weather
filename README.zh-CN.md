@@ -6,7 +6,11 @@
 
 ## 3D 工作区动态天气与四季系统
 
-<!-- Replace with assets/weather-demo.gif -->
+https://github.com/user-attachments/assets/47ce76b9-ddb9-41c3-a728-9c8318e60bf2
+
+| 晴朗秋日 | 雷雨夜 | 冬夜飞雪 |
+| :---: | :---: | :---: |
+| [![天气面板展开时的 3D 工作区秋日场景](assets/weather-demo/sunny-autumn.png)](assets/weather-demo/sunny-autumn.png) | [![雷雨天气下的 3D 工作区夜景](assets/weather-demo/thunderstorm-night.png)](assets/weather-demo/thunderstorm-night.png) | [![雪花飘落的 3D 工作区冬夜场景](assets/weather-demo/winter-snow.png)](assets/weather-demo/winter-snow.png) |
 
 进入**工作区**的城市视图，点击左上角的天气按钮。切换预设或拖动滑块时，场景会即时更新。
 
