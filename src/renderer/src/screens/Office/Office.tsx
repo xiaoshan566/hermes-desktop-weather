@@ -22,6 +22,12 @@ import { useI18n } from "../../components/useI18n";
 import oneChatIcon from "../../assets/images/one-chat.svg";
 import OneChatModal from "./OneChatModal";
 import Office3D from "./office3d/Office3D";
+import { WeatherControl } from "./WeatherControl";
+import {
+  loadWeatherSettings,
+  saveWeatherSettings,
+  type WeatherSettings,
+} from "./office3d/core/weather";
 import RepInteractionPanel from "./RepInteractionPanel";
 import { officeAgentsChanged, profilesToOfficeAgents } from "./office3d/agents";
 import {
@@ -117,6 +123,13 @@ function Office({ visible, profile }: OfficeProps): React.JSX.Element {
   // GTA-style walk mode: the user's avatar walks the city; interiors load by
   // walking through doorways and interactions fire with E near their points.
   const [walkMode, setWalkMode] = useState(false);
+  const [weather, setWeather] = useState<WeatherSettings>(() =>
+    loadWeatherSettings(),
+  );
+  const handleWeatherChange = useCallback((next: WeatherSettings) => {
+    setWeather(next);
+    saveWeatherSettings(next);
+  }, []);
   const [nearby, setNearby] = useState<PlayerInteraction | null>(null);
   // Developer building-mover: click a building, then click ground to reposition
   // it; positions are logged to the console so the cityPlan constants can be
@@ -613,7 +626,14 @@ function Office({ visible, profile }: OfficeProps): React.JSX.Element {
         </div>
       </header>
 
-      <div style={{ position: "relative", flex: 1, minHeight: 0 }}>
+      <div
+        style={{
+          position: "relative",
+          flex: 1,
+          minHeight: 0,
+          containerType: "size",
+        }}
+      >
         <Office3D
           active={renderingActive}
           agents={positionedAgents}
@@ -632,7 +652,12 @@ function Office({ visible, profile }: OfficeProps): React.JSX.Element {
           onNearbyInteraction={setNearby}
           devMode={devMode}
           onDevLog={setDevLog}
+          weather={weather}
         />
+
+        {location === "city" && (
+          <WeatherControl value={weather} onChange={handleWeatherChange} />
+        )}
 
         {/* Walk-mode toggle: drop in as an avatar / return to the sky view. */}
         {!devMode && (

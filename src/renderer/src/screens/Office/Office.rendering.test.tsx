@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 // Both production Office components render here. Only the WebGL boundary and
@@ -203,4 +203,45 @@ it("removes its visibility listener and frame scheduler on unmount", async () =>
   await tick();
   expect(frames.rendered).toBe(before);
   expect(frames.loops).toBe(0);
+});
+
+// @lat: [[office-rendering-tests#Weather preferences survive remount]]
+it("restores a partial weather preference and persists changes and reset", async () => {
+  const storageKey = "hermes-office-weather-v1";
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify({ weather: "rain", fog: 0.7 }),
+  );
+  try {
+    const first = render(<Office visible profile="work" />);
+    await tick();
+    fireEvent.click(screen.getByTitle("office.weatherControl.settings"));
+    expect(
+      screen.getByRole("button", { name: /weather\.rain$/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByRole("slider", { name: "office.weatherControl.fog" }),
+    ).toHaveValue("0.7");
+    fireEvent.click(screen.getByRole("button", { name: /weather\.snow$/ }));
+    first.unmount();
+
+    render(<Office visible profile="work" />);
+    await tick();
+    fireEvent.click(screen.getByTitle("office.weatherControl.settings"));
+    expect(
+      screen.getByRole("button", { name: /weather\.snow$/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(
+      screen.getByRole("button", { name: "office.weatherControl.reset" }),
+    );
+    expect(
+      screen.getByRole("button", { name: /weather\.sunny$/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(JSON.parse(localStorage.getItem(storageKey) ?? "{}")).toMatchObject({
+      weather: "sunny",
+      fog: 0.5,
+    });
+  } finally {
+    localStorage.removeItem(storageKey);
+  }
 });

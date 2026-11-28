@@ -1,7 +1,7 @@
+import { app } from "electron";
+import { getInitialLocale } from "../shared/i18n/config";
 import {
   APP_LOCALES,
-  DEFAULT_ACTIVE_LOCALE,
-  getLocale as getSharedLocale,
   setLocale as setSharedLocale,
   type AppLocale,
 } from "../shared/i18n";
@@ -30,7 +30,10 @@ if (savedLocale) {
 }
 
 export function getAppLocale(): AppLocale {
-  return readSavedLocale() || getSharedLocale() || DEFAULT_ACTIVE_LOCALE;
+  return (
+    readSavedLocale() ??
+    getInitialLocale(app?.getPreferredSystemLanguages?.()[0])
+  );
 }
 
 export function setAppLocale(locale: AppLocale): AppLocale {

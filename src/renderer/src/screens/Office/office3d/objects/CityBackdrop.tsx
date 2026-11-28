@@ -147,7 +147,11 @@ function TreeGlb({
   const object = useMemo(() => glbClone(scene, null), [scene]);
   const s = h * 0.28;
   return (
-    <group position={[x, 0, z]} scale={[s, s, s]}>
+    <group
+      position={[x, 0, z]}
+      scale={[s, s, s]}
+      userData={{ seasonFoliage: true }}
+    >
       <primitive object={object} />
     </group>
   );
@@ -557,6 +561,7 @@ export const CityBackdrop = memo(function CityBackdrop({
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, -0.02, 0]}
         receiveShadow
+        userData={{ seasonGround: true }}
       >
         <circleGeometry args={[380, 64]} />
         <meshStandardMaterial color="#b0b5bd" roughness={0.92} metalness={0} />

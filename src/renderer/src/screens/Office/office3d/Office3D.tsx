@@ -16,6 +16,12 @@ import { OrbitControls } from "@react-three/drei";
 import { configureTextBuilder } from "troika-three-text";
 import * as THREE from "three";
 import { SceneEnvironment } from "./objects/SceneEnvironment";
+import { WeatherEffects } from "./objects/WeatherEffects";
+import {
+  computeAtmosphere,
+  DEFAULT_WEATHER,
+  type WeatherSettings,
+} from "./core/weather";
 import { CityBackdrop, DistantSkyline } from "./objects/CityBackdrop";
 import { TrafficLayer } from "./objects/Traffic";
 import { BankSection, ConnectingStreet } from "./objects/Bank";
@@ -181,6 +187,7 @@ export default function Office3D({
   onNearbyInteraction,
   devMode = false,
   onDevLog,
+  weather = DEFAULT_WEATHER,
 }: {
   active?: boolean;
   agents: OfficeAgent[];
@@ -210,6 +217,7 @@ export default function Office3D({
   onNearbyInteraction?: (p: PlayerInteraction | null) => void;
   devMode?: boolean;
   onDevLog?: (msg: string) => void;
+  weather?: WeatherSettings;
 }): React.JSX.Element {
   // Clicking the selected agent again clears the selection. Memoized so agent
   // status polling (which re-renders Office3D with a new `agents` array but an
@@ -384,6 +392,7 @@ export default function Office3D({
   );
 
   const palette = DAY_PALETTE;
+  const atmosphere = useMemo(() => computeAtmosphere(weather), [weather]);
 
   // Hover-label text for office desks in interior mode.
   const agentNameById = useMemo(
@@ -443,9 +452,11 @@ export default function Office3D({
     >
       <SceneEnvironment
         palette={palette}
+        atmosphere={atmosphere}
         center={loc.shadowCenter}
         shadowHalfExtent={loc.shadowHalfExtent}
       />
+      <WeatherEffects settings={weather} outdoors={isCity} />
       {isCity && (
         <>
           <DistantSkyline />

@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import {
   APP_LOCALES,
-  DEFAULT_ACTIVE_LOCALE,
   getLocaleDirection,
   setLocale as setSharedLocale,
   sharedI18n,
   type AppLocale,
 } from "../../../shared/i18n";
+import { getInitialLocale } from "../../../shared/i18n/config";
 import { I18nContext, type I18nContextValue } from "./I18nContext";
 
 void sharedI18n.use(initReactI18next);
@@ -32,7 +32,7 @@ function readStoredLocale(): AppLocale {
   } catch {
     /* ignore */
   }
-  return DEFAULT_ACTIVE_LOCALE;
+  return getInitialLocale(globalThis.navigator?.language);
 }
 
 const initialLocale = readStoredLocale();

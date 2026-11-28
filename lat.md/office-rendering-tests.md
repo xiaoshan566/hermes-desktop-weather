@@ -21,3 +21,7 @@ An Office first mounted while the document is hidden schedules no frames until t
 ## Unmount cleans visibility owner
 
 Unmount removes the screen's exact visibility listener and cancels the frame scheduler, so later visibility events cannot revive it.
+
+## Weather preferences survive remount
+
+A partial saved weather preference loads with defaults for missing fields. Changing a preset persists across Office mounts, and resetting restores and saves the default preset and fog.

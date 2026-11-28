@@ -7,6 +7,8 @@ import {
   sharedI18n,
 } from "./index";
 
+import { getInitialLocale } from "./config";
+
 describe("shared i18n", () => {
   // @lat: [[rtl-chat#Persian locale#Complete locale registration]]
   it("registers Persian resources, RTL direction and English fallback with intact interpolation", () => {
@@ -19,6 +21,27 @@ describe("shared i18n", () => {
       "1.2.3",
     );
     expect(t("welcome.title", "fa")).toBe(t("welcome.title", "en"));
+  });
+
+  it("defaults to Simplified Chinese for a Simplified Chinese system language", () => {
+    expect(getInitialLocale("zh-Hans-CN")).toBe("zh-CN");
+    expect(getInitialLocale("zh_CN")).toBe("zh-CN");
+    expect(getInitialLocale("zh-Hant-TW")).toBe("en");
+    expect(getInitialLocale("es-ES")).toBe("en");
+    expect(getInitialLocale()).toBe("en");
+  });
+
+  it("translates Office weather options, with English fallbacks and season interpolation", () => {
+    const translate = (locale: string, key: string, options = {}): string =>
+      sharedI18n.getFixedT(locale)(`office.weatherControl.${key}`, options);
+    expect(translate("en", "weather.storm")).toBe("Storm");
+    expect(translate("zh-CN", "weather.storm")).toBe("雷雨");
+    expect(translate("ja", "weather.storm")).toBe("Storm");
+    expect(
+      translate("zh-CN", "automaticSeason", {
+        season: translate("zh-CN", "season.spring"),
+      }),
+    ).toBe("春季（自动）");
   });
 
   it("returns English text by default", () => {

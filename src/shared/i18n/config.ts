@@ -28,3 +28,11 @@ export type TextDirection = "ltr" | "rtl";
 export function getLocaleDirection(locale: AppLocale): TextDirection {
   return RTL_LOCALES.includes(locale) ? "rtl" : "ltr";
 }
+
+/** Choose the first-run language from the system's primary language tag. */
+export function getInitialLocale(language?: string): AppLocale {
+  const tag = language?.toLowerCase().replaceAll("_", "-") ?? "";
+  return /^zh(?:$|-hans(?:-|$)|-(?:cn|sg)(?:-|$))/.test(tag)
+    ? "zh-CN"
+    : DEFAULT_ACTIVE_LOCALE;
+}
