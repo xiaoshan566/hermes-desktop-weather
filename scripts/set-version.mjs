@@ -1,9 +1,6 @@
 #!/usr/bin/env node
-// Rewrite package.json's "version" field in place. Used by the beta-release
-// workflow to stamp a `-beta.N` prerelease version before building, so the
-// artifacts and electron-builder's channel update file (`beta.yml`) carry the
-// beta version without a committed version bump. Not for stable releases —
-// those read the version straight from package.json.
+// Stamp package.json with a beta or weather prerelease version for the build.
+// Stable releases read the committed version from package.json.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const version = process.argv[2];

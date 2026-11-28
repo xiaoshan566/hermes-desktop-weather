@@ -1,0 +1,112 @@
+name: Weather Edition Release
+
+on:
+  push:
+    tags: ["v*.*.*-weather.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weather-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Package ${{ matrix.platform }} (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            platform: mac
+            arch: arm64
+            target: dmg
+            extension: dmg
+          - runner: macos-15-intel
+            platform: mac
+            arch: x64
+            target: dmg
+            extension: dmg
+          - runner: windows-2025
+            platform: win
+            arch: x64
+            target: nsis
+            extension: exe
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Set the installer version from the tag
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-weather\.[0-9]+$ ]]; then
+            echo "Expected a tag like v0.7.9-weather.1." >&2
+            exit 1
+          fi
+          node scripts/set-version.mjs "${GITHUB_REF_NAME#v}"
+
+      - name: Build app
+        run: npm run build
+
+      - name: Package installer
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          PLATFORM: ${{ matrix.platform }}
+          TARGET: ${{ matrix.target }}
+          ARCH: ${{ matrix.arch }}
+        run: npx --no-install electron-builder --config electron-builder.weather.yml "--$PLATFORM" "$TARGET" "--$ARCH" --publish never
+
+      - name: Verify packaged macOS native module
+        if: matrix.platform == 'mac'
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: bash scripts/verify-native-module-architecture.sh "$ARCH" "Hermes Desktop Weather.app"
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: weather-installer-${{ matrix.platform }}-${{ matrix.arch }}
+          path: dist/*.${{ matrix.extension }}
+          if-no-files-found: error
+          compression-level: 0
+
+  publish:
+    name: Publish GitHub prerelease
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: weather-installer-*
+          path: installers
+          merge-multiple: true
+
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          shopt -s nullglob
+          mac=(installers/*.dmg)
+          win=(installers/*.exe)
+          if (( ${#mac[@]} != 2 || ${#win[@]} != 1 )); then
+            echo "Expected two macOS DMGs and one Windows installer." >&2
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" "${mac[@]}" "${win[@]}" \
+            --verify-tag --prerelease --title "Hermes Desktop Weather $GITHUB_REF_NAME" \
+            --notes "Community prerelease with dynamic 3D Office weather, four seasons, and time-of-day controls. The macOS apps are ad-hoc signed and unnotarized. The Windows installer has no publisher signature. Future installers are available from this repository's Releases page."

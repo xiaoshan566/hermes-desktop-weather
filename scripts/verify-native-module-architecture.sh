@@ -3,14 +3,15 @@
 set -euo pipefail
 
 ARCH="${1:-}"
+APP_BUNDLE="${2:-Hermes One.app}"
 if [[ "$ARCH" != "x64" && "$ARCH" != "arm64" ]]; then
-  echo "Usage: $0 <x64|arm64>" >&2
+  echo "Usage: $0 <x64|arm64> [app bundle]" >&2
   exit 2
 fi
 
-APP_ROOT="dist/mac-$ARCH/Hermes One.app"
+APP_ROOT="dist/mac-$ARCH/$APP_BUNDLE"
 if [[ ! -d "$APP_ROOT" ]]; then
-  APP_ROOT="dist/mac/Hermes One.app"
+  APP_ROOT="dist/mac/$APP_BUNDLE"
 fi
 
 NODE_FILE="$APP_ROOT/Contents/Resources/app.asar.unpacked/node_modules/better-sqlite3/prebuilds/darwin-$ARCH.node"

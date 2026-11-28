@@ -156,12 +156,16 @@ npx electron-vite build
 完成 Electron 构建后，在对应的 macOS 或 Windows 系统上运行打包命令。安装包输出到 `dist/`。
 
 ```sh
-# macOS DMG，无 Developer ID 签名与公证
-CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --publish never -c.mac.notarize=false
+# macOS DMG，使用临时签名，无 Apple 公证
+npx electron-builder --config electron-builder.weather.yml --mac dmg --publish never
 
 # Windows NSIS 安装包
-npx electron-builder --win nsis --publish never
+npx electron-builder --config electron-builder.weather.yml --win nsis --publish never
 ```
+
+### 社区预发布
+
+推送 `v0.7.9-weather.1` 这类标签会分别构建 Apple Silicon 和 Intel Mac 的 DMG，以及 Windows x64 的 NSIS 安装包。三项构建全部通过后，工作流会把安装包上传到 GitHub 预发布。macOS 应用使用临时签名且未经 Apple 公证，Windows 安装包没有发布者签名。后续版本从 Releases 手动下载安装。
 
 ## 首次运行设置
 

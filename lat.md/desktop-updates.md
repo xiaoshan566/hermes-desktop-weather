@@ -223,3 +223,9 @@ A compatible policy that fails actual kernel loading retains its nonzero result,
 #### Conditional sandbox permission
 
 Working user namespaces preserve sandbox mode 0755, while unavailable namespaces select the SUID mode needed by Chromium's alternate sandbox path.
+
+## Community weather releases
+
+Tags such as `v0.7.9-weather.1` build installers for Apple Silicon, Intel Macs, and Windows x64. The workflow publishes the installers together as a GitHub prerelease after all builds pass.
+
+Community installers use a separate app identity and omit the desktop updater feed. [[src/main/app/updater.ts#setupUpdater]] uses the same update IPC responses as a development build when the feed is absent. Upstream stable and beta release jobs run in `fathah/hermes-desktop`.

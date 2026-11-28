@@ -49,7 +49,11 @@ export function setupUpdater({ getMainWindow }: UpdaterDeps): void {
   });
 
   const isPortableBuild = !!process.env.PORTABLE_EXECUTABLE_DIR;
-  if (!app.isPackaged || isPortableBuild) {
+  if (
+    !app.isPackaged ||
+    isPortableBuild ||
+    !existsSync(join(process.resourcesPath, "app-update.yml"))
+  ) {
     autoUpdaterInstance = null;
     ipcMain.handle("check-for-updates", async () => null);
     ipcMain.handle("download-update", () => true);

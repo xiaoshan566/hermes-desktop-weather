@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   prepare:
+    if: github.repository == 'fathah/hermes-desktop'
     name: Prepare Release
     runs-on: ubuntu-latest
     outputs:

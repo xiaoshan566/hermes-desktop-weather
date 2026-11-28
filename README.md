@@ -66,12 +66,16 @@ npx electron-vite build
 To package local installers into `dist/`, build the Electron bundles first and run the matching command on macOS or Windows.
 
 ```sh
-# macOS DMG without Developer ID signing or notarization
-CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --publish never -c.mac.notarize=false
+# macOS DMG with ad-hoc signing and no notarization
+npx electron-builder --config electron-builder.weather.yml --mac dmg --publish never
 
 # Windows NSIS installer
-npx electron-builder --win nsis --publish never
+npx electron-builder --config electron-builder.weather.yml --win nsis --publish never
 ```
+
+### Community prereleases
+
+Pushing a tag such as `v0.7.9-weather.1` builds DMGs for Apple Silicon and Intel Macs and an NSIS installer for Windows x64. After all three builds pass, the workflow attaches the installers to a GitHub prerelease. macOS builds use ad-hoc signing without notarization, and the Windows installer has no publisher signature. Download subsequent versions manually from Releases.
 
 ## Preview
 

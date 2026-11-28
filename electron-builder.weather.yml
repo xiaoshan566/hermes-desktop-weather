@@ -1,0 +1,23 @@
+extends: ./electron-builder.yml
+appId: io.github.xiaoshan566.hermesdesktopweather
+productName: Hermes Desktop Weather
+publish: null
+
+mac:
+  executableName: Hermes Desktop Weather
+  identity: "-"
+  hardenedRuntime: false
+  notarize: false
+  extendInfo:
+    CFBundleDisplayName: Hermes Desktop Weather
+
+dmg:
+  artifactName: hermes-desktop-weather-${version}-mac-${arch}.${ext}
+
+win:
+  executableName: HermesDesktopWeather
+
+nsis:
+  artifactName: hermes-desktop-weather-${version}-windows-${arch}-setup.${ext}
+  shortcutName: Hermes Desktop Weather
+  uninstallDisplayName: Hermes Desktop Weather
