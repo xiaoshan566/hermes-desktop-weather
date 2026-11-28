@@ -1,21 +1,31 @@
-import { describe, expect, it } from "vitest";
-import { delimiter } from "path";
-import {
-  getEnhancedPath,
-  hermesCliArgs,
-  HERMES_PYTHON,
-  HERMES_SCRIPT,
-} from "../src/main/installer";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { delimiter, join } from "node:path";
 
 describe("installer platform wiring", () => {
+  let installer: typeof import("../src/main/installer");
+  const hermesHome = mkdtempSync(join(tmpdir(), "hermes-installer-platform-"));
+
+  beforeAll(async () => {
+    vi.stubEnv("HERMES_HOME", hermesHome);
+    installer = await import("../src/main/installer");
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+    rmSync(hermesHome, { recursive: true, force: true });
+  });
+
   it("uses the platform path delimiter in the enhanced PATH", () => {
-    const enhancedPath = getEnhancedPath();
+    const enhancedPath = installer.getEnhancedPath();
 
     expect(enhancedPath).toContain(process.env.PATH || "");
     expect(enhancedPath.split(delimiter).length).toBeGreaterThan(1);
   });
 
   it("builds platform-specific Hermes CLI invocation args", () => {
+    const { hermesCliArgs, HERMES_PYTHON, HERMES_SCRIPT } = installer;
     const args = hermesCliArgs(["--version"]);
 
     if (process.platform === "win32") {

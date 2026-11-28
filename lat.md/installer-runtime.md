@@ -83,3 +83,7 @@ Real POSIX subprocess fixtures prefer managed launchers to stale venvs, respect 
 ### Explicit SSH launcher ownership
 
 A configured deployment hook remains preferred over the default managed installation and receives the original command arguments.
+
+## Platform test isolation
+
+The installer platform test uses a temporary, empty Hermes home. Its expectations exercise the default platform launcher without depending on the developer's installed Hermes layout.
